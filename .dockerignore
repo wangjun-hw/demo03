@@ -1,0 +1,23 @@
+# Keep the build context small and keep secrets out of the image.
+# The Dockerfile only copies package.json, tsconfig.json and src/, so these
+# rules mainly cut context size and prevent an accidental `COPY . .` leaking
+# `.env` or a stale `dist/` built on the host.
+
+node_modules
+dist
+src/**/*.test.ts
+
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+.DS_Store
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md

@@ -1,0 +1,20 @@
+# Optional convenience wrapper around the Dockerfile:
+#
+#   docker compose up -d --build     # build the image and start the service
+#   docker compose logs -f           # follow logs
+#   docker compose down              # stop and remove
+#
+# OPENAI_API_KEY / OPENAI_BASE_URL / OPENAI_MODEL_NAME are read from `.env` in
+# this directory — the same file `npm run serve` uses locally. The file is not
+# copied into the image (see .dockerignore); it is injected at run time.
+services:
+  demo03:
+    build: .
+    image: demo03:1.0.0
+    container_name: demo03
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
