@@ -6,7 +6,7 @@
  *        -H 'Content-Type: application/json' \
  *        -d '{"message":"你好"}'
  */
-import { AgentArtsRuntimeApp, PingStatus, type RequestContext } from '@tianma630/agentarts-sdk';
+import { AgentArtsRuntimeApp, PingStatus, type RequestContext } from '@huaweicloud/agentarts-sdk';
 
 import { ask, buildAgent, type Agent } from './agent.js';
 import { createChatModel } from './model.js';
